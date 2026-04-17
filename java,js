@@ -1,0 +1,35 @@
+function mostrarAlias(mostrar) {
+    const divAlias = document.getElementById('seccion-alias');
+    divAlias.style.display = mostrar ? 'block' : 'none';
+}
+
+function enviarWhatsApp() {
+    // 1. Configura tu número aquí (con código de país, sin el + ni espacios)
+    const miNumero = "5493576477405"; // EJEMPLO ARGENTINA (54 + 9 + número)
+
+    // 2. Obtener los valores del formulario
+    const nombre = document.getElementById('nombre').value;
+    const telefono = document.getElementById('telefono').value;
+    const pedido = document.getElementById('pedido').value;
+    const pago = document.querySelector('input[name="pago"]:checked').value;
+
+    // Validación simple
+    if (!nombre || !telefono || !pedido) {
+        alert("Por favor, completa todos los campos.");
+        return;
+    }
+
+    // 3. Crear el mensaje con formato amigable
+    const mensaje = `*NUEVO PEDIDO* 🍔%0A` +
+                    `----------------------------%0A` +
+                    `👤 *Cliente:* ${nombre}%0A` +
+                    `📞 *Teléfono:* ${telefono}%0A` +
+                    `📦 *Pedido:* ${pedido}%0A` +
+                    `💳 *Pago:* ${pago}%0A` +
+                    `----------------------------%0A` +
+                    `¡Hola! Acabo de hacer este pedido por la web.`;
+
+    // 4. Abrir la URL de WhatsApp
+    const url = `https://api.whatsapp.com/send?phone=${miNumero}&text=${mensaje}`;
+    window.open(url, '_blank');
+}
