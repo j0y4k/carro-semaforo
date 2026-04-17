@@ -3,6 +3,12 @@ function mostrarAlias(mostrar) {
     divAlias.style.display = mostrar ? 'block' : 'none';
 }
 
+document.getElementById('formulario-pedido').addEventListener('submit', function(e) {
+    e.preventDefault();
+    enviarWhatsApp();
+});
+
+
 function enviarWhatsApp() {
     // 1. Configura tu número aquí (con código de país, sin el + ni espacios)
     const miNumero = "5493576477405"; // EJEMPLO ARGENTINA (54 + 9 + número)
